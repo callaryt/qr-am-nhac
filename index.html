@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080808">
-<title>Âm nhạc của tôi</title>
+<title>Sắc màu tình yêu</title>
 
 <style>
 :root {
@@ -13,7 +13,6 @@
   --gold2:#ffb900;
   --white:#fff;
   --muted:#bdbdbd;
-  --line:#66551b;
 }
 
 * {
@@ -26,116 +25,194 @@ body {
   color:var(--white);
   font-family:Arial,system-ui,sans-serif;
   background:
-    radial-gradient(
-      ellipse at 50% 35%,
-      #302900 0%,
-      #151308 40%,
-      #080808 78%
-    );
+    radial-gradient(ellipse at 50% 25%,#302900 0%,#151308 40%,#080808 78%);
 }
 
 .wrap {
   width:min(680px,100%);
   margin:auto;
-  padding:25px 16px 40px;
+  padding:10px 13px 25px;
 }
 
 header {
   text-align:center;
-  padding:18px 5px 25px;
+  padding:8px 5px 12px;
 }
 
 .eyebrow {
   color:var(--gold);
-  font-size:12px;
+  font-size:10px;
   font-weight:800;
-  letter-spacing:4px;
+  letter-spacing:3px;
 }
 
 h1 {
-  font-size:clamp(27px,7vw,38px);
-  margin:13px 0 8px;
+  font-size:clamp(23px,6vw,30px);
+  margin:7px 0 5px;
   font-weight:900;
 }
 
 .sub {
   color:#c8c8c8;
-  font-size:15px;
+  font-size:13px;
   margin:0;
 }
+
+/* KHUNG PLAYER THU GỌN */
 
 .player {
   background:linear-gradient(145deg,#24200e,#100f09);
   border:1px solid #65551c;
-  border-radius:28px;
-  padding:28px 20px 24px;
-  box-shadow:0 0 35px #ffd40018;
+  border-radius:23px;
+  padding:12px 15px 13px;
+  box-shadow:0 0 28px #ffd40018;
 }
+
+/* LOGO NEON */
 
 .art {
-  width:145px;
-  height:145px;
-  border-radius:50%;
-  margin:8px auto 25px;
-  display:grid;
-  place-items:center;
-  background:
-    radial-gradient(
-      circle at 35% 28%,
-      #fff9a5 0%,
-      #ffe94a 20%,
-      #ffd000 48%,
-      #bd8d00 78%,
-      #594000 100%
-    );
-  box-shadow:
-    0 0 28px #ffd40088,
-    0 0 65px #ffd40033,
-    inset -10px -12px 18px #6e4b0090;
+  height:105px;
+  position:relative;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+  margin:0 auto 5px;
 }
 
-.be-logo {
-  color:#ff2020;
-  font-size:clamp(14px,4vw,19px);
-  font-weight:900;
-  letter-spacing:-0.5px;
-  white-space:nowrap;
-  text-shadow:0 0 8px #ff2020;
+.art::before,
+.art::after {
+  content:"";
+  position:absolute;
+  width:180px;
+  height:55px;
+  border:2px solid #00d9ff;
+  border-radius:50%;
+  transform:rotate(-17deg);
+  box-shadow:0 0 9px #00d9ff,0 0 18px #00d9ff;
+  animation:orbit 3s ease-in-out infinite alternate;
 }
+
+.art::after {
+  width:145px;
+  height:72px;
+  border-color:#e000ff;
+  box-shadow:0 0 9px #e000ff,0 0 18px #e000ff;
+  transform:rotate(17deg);
+  animation-delay:-1.5s;
+}
+
+@keyframes orbit {
+  from {
+    transform:rotate(-17deg) scale(.92);
+    opacity:.55;
+  }
+  to {
+    transform:rotate(17deg) scale(1.08);
+    opacity:1;
+  }
+}
+
+.treble {
+  position:relative;
+  z-index:2;
+  color:#ffe44d;
+  font-family:serif;
+  font-size:88px;
+  line-height:1;
+  text-shadow:
+    0 0 5px #fff,
+    0 0 12px #ffd400,
+    0 0 25px #ffae00,
+    0 0 40px #ffae00;
+  animation:glow 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from {
+    filter:brightness(.8);
+    transform:scale(.96);
+  }
+  to {
+    filter:brightness(1.4);
+    transform:scale(1.04);
+  }
+}
+
+.note {
+  position:absolute;
+  z-index:3;
+  font-size:25px;
+  font-weight:bold;
+  color:#ffcf00;
+  text-shadow:0 0 7px #ffd400,0 0 15px #ff8c00;
+  animation:float 2s ease-in-out infinite alternate;
+}
+
+.note.n1 {
+  left:19%;
+  top:18px;
+  color:#ff35e9;
+}
+
+.note.n2 {
+  right:19%;
+  top:13px;
+  color:#00dfff;
+  animation-delay:-1s;
+}
+
+.note.n3 {
+  right:30%;
+  bottom:5px;
+  font-size:18px;
+  animation-delay:-.5s;
+}
+
+@keyframes float {
+  from {
+    transform:translateY(5px) rotate(-12deg);
+    opacity:.65;
+  }
+  to {
+    transform:translateY(-9px) rotate(12deg);
+    opacity:1;
+  }
+}
+
+/* TIÊU ĐỀ */
 
 .track-title {
   text-align:center;
-  font-size:25px;
-  font-weight:800;
-  margin:0;
-  overflow-wrap:anywhere;
+  font-size:22px;
+  font-weight:900;
+  letter-spacing:1px;
+  margin:3px 0 9px;
+  color:#fff;
+  text-shadow:0 0 10px #ffd40055;
 }
 
-.artist {
-  text-align:center;
-  color:var(--muted);
-  font-size:15px;
-  margin:7px 0 25px;
-}
+/* EQUALIZER */
 
 .visualizer {
-  height:36px;
+  height:27px;
   display:flex;
   align-items:center;
   justify-content:center;
-  gap:5px;
-  margin:0 auto 20px;
+  gap:4px;
+  margin:0 auto 10px;
 }
 
 .visualizer i {
-  width:5px;
-  height:9px;
+  width:4px;
+  height:5px;
   border-radius:9px;
-  background:var(--gold);
+  background:linear-gradient(to top,#ff9d00,#fff000);
+  box-shadow:0 0 7px #ffd400;
 }
 
 .visualizer.playing i {
-  animation:wave .7s ease-in-out infinite alternate;
+  animation:wave .55s ease-in-out infinite alternate;
 }
 
 .visualizer i:nth-child(3n) {
@@ -147,35 +224,35 @@ h1 {
 }
 
 @keyframes wave {
-  from {
-    transform:scaleY(.5);
-  }
-
-  to {
-    transform:scaleY(3);
-  }
+  from { transform:scaleY(1); }
+  to { transform:scaleY(4); }
 }
+
+/* THANH TIẾN TRÌNH */
 
 .progress {
   width:100%;
   accent-color:var(--gold);
   cursor:pointer;
+  height:16px;
 }
 
 .times {
   display:flex;
   justify-content:space-between;
   color:#c7c7c7;
-  font-size:13px;
-  margin-top:7px;
+  font-size:12px;
+  margin-top:2px;
 }
+
+/* NÚT ĐIỀU KHIỂN */
 
 .controls {
   display:flex;
   align-items:center;
   justify-content:center;
-  gap:35px;
-  margin:28px 0 10px;
+  gap:30px;
+  margin:12px 0 3px;
 }
 
 button {
@@ -187,73 +264,81 @@ button {
 .plain {
   background:transparent;
   color:white;
-  font-size:25px;
-  padding:9px;
+  font-size:23px;
+  padding:7px;
 }
 
 .play {
-  width:85px;
-  height:85px;
+  width:65px;
+  height:65px;
   border-radius:50%;
   color:#171000;
   background:var(--gold);
-  font-size:29px;
+  font-size:25px;
   font-weight:900;
-  box-shadow:0 0 30px #ffd40066;
+  box-shadow:0 0 22px #ffd40066;
+  border:2px solid #ffe95a;
+}
+
+.play:active {
+  transform:scale(.94);
 }
 
 .status {
   text-align:center;
   color:#c6c6c6;
-  font-size:13px;
-  min-height:20px;
-  margin-top:13px;
+  font-size:12px;
+  min-height:17px;
+  margin-top:7px;
 }
 
 .error {
   display:none;
   color:#ffb4b4;
   background:#3a1b25;
-  padding:12px;
+  padding:10px;
   border-radius:12px;
-  font-size:13px;
-  margin-top:12px;
+  font-size:12px;
+  margin-top:10px;
 }
+
+/* DANH SÁCH NHẠC */
 
 .list-title {
   font-size:14px;
   color:var(--gold);
   letter-spacing:3px;
-  margin:28px 4px 13px;
+  margin:17px 4px 10px;
   font-weight:800;
 }
 
 .playlist {
   display:grid;
-  gap:10px;
+  gap:7px;
 }
 
 .song {
   width:100%;
   display:flex;
   align-items:center;
-  gap:13px;
+  gap:11px;
   text-align:left;
-  padding:15px;
+  padding:11px 12px;
   border:1px solid #4c421d;
   background:#17150d;
-  border-radius:15px;
+  border-radius:13px;
 }
 
 .song.active {
   border-color:var(--gold);
   background:#29220b;
+  box-shadow:0 0 12px #ffd40020;
 }
 
 .num {
   color:var(--gold);
   font-size:13px;
-  width:22px;
+  width:23px;
   text-align:center;
 }
 
@@ -265,15 +350,15 @@ button {
 .song-name {
   display:block;
   font-weight:700;
-  font-size:15px;
+  font-size:14px;
   overflow-wrap:anywhere;
 }
 
 .song-artist {
   display:block;
   color:var(--muted);
-  font-size:12px;
-  margin-top:4px;
+  font-size:11px;
+  margin-top:3px;
 }
 
 .song-icon {
@@ -281,11 +366,15 @@ button {
   font-size:20px;
 }
 
+.song.active .song-icon {
+  text-shadow:0 0 9px #ffd400;
+}
+
 footer {
   color:#aaa;
-  font-size:12px;
+  font-size:11px;
   text-align:center;
-  margin:25px 8px 0;
+  margin:18px 8px 0;
 }
 </style>
 </head>
@@ -303,16 +392,13 @@ footer {
 <section class="player" aria-label="Trình phát nhạc">
 
   <div class="art" aria-hidden="true">
-    <span class="be-logo">GIAI ĐIỆU CÀ KHỊA</span>
+    <span class="note n1">♫</span>
+    <span class="note n2">♪</span>
+    <span class="note n3">♬</span>
+    <span class="treble">𝄞</span>
   </div>
 
-  <h2 class="track-title" id="title">
-    Chưa chọn bài hát
-  </h2>
-
-  <p class="artist" id="artist">
-    Tác giả
-  </p>
+  <h2 class="track-title">SẮC MÀU TÌNH YÊU</h2>
 
   <div class="visualizer" id="visualizer"></div>
 
@@ -333,11 +419,9 @@ footer {
   </div>
 
   <div class="controls">
-    <button class="plain" id="prev">|◀</button>
-
-    <button class="play" id="toggle">▶</button>
-
-    <button class="plain" id="next">▶|</button>
+    <button class="plain" id="prev" aria-label="Bài trước">|◀</button>
+    <button class="play" id="toggle" aria-label="Phát hoặc tạm dừng">▶</button>
+    <button class="plain" id="next" aria-label="Bài tiếp theo">▶|</button>
   </div>
 
   <div class="status" id="status">
@@ -363,7 +447,6 @@ footer {
 
   const audio = document.getElementById('audio');
   const title = document.getElementById('title');
-  const artist = document.getElementById('artist');
   const playlist = document.getElementById('playlist');
   const toggle = document.getElementById('toggle');
   const progress = document.getElementById('progress');
@@ -377,7 +460,7 @@ footer {
   let index = -1;
   let seeking = false;
 
-  // Tạo thanh nhạc
+  // Tạo các cột Equalizer
   for (let i = 0; i < 25; i++) {
     visualizer.appendChild(document.createElement('i'));
   }
@@ -411,11 +494,8 @@ footer {
         </span>
 
         <span class="song-info">
-
           <span class="song-name"></span>
-
           <span class="song-artist"></span>
-
         </span>
 
         <span class="song-icon">
@@ -446,26 +526,17 @@ footer {
 
     const s = songs[index];
 
-    title.textContent =
-      s.title || s.file;
-
-    artist.textContent =
-      s.artist || 'Tác giả';
-
     audio.src = s.file;
 
     audio.load();
 
     progress.value = 0;
-
     current.textContent = '00:00';
-
     duration.textContent = '00:00';
 
     error.style.display = 'none';
 
-    status.textContent =
-      'Đang tải bản nhạc…';
+    status.textContent = 'Đang tải bản nhạc…';
 
     renderList();
 
@@ -493,7 +564,6 @@ footer {
     if (audio.paused) {
 
       audio.play().catch(() => {
-
         status.textContent =
           'Không phát được. Hãy kiểm tra file nhạc.';
       });
@@ -509,11 +579,8 @@ footer {
     .addEventListener('click', () => {
 
       if (songs.length) {
-
         selectSong(
-          index <= 0
-            ? songs.length - 1
-            : index - 1,
+          index <= 0 ? songs.length - 1 : index - 1,
           true
         );
       }
@@ -524,7 +591,6 @@ footer {
     .addEventListener('click', () => {
 
       if (songs.length) {
-
         selectSong(index + 1, true);
       }
     });
@@ -534,8 +600,7 @@ footer {
 
     toggle.textContent = 'Ⅱ';
 
-    status.textContent =
-      'Đang phát';
+    status.textContent = 'Đang phát';
 
     visualizer.classList.add('playing');
 
@@ -555,18 +620,15 @@ footer {
   // Khi tải được thời lượng
   audio.addEventListener('loadedmetadata', () => {
 
-    duration.textContent =
-      time(audio.duration);
+    duration.textContent = time(audio.duration);
 
-    status.textContent =
-      'Sẵn sàng nghe nhạc';
+    status.textContent = 'Sẵn sàng nghe nhạc';
   });
 
   // Cập nhật thời gian
   audio.addEventListener('timeupdate', () => {
 
-    current.textContent =
-      time(audio.currentTime);
+    current.textContent = time(audio.currentTime);
 
     if (
       !seeking &&
@@ -574,14 +636,9 @@ footer {
       audio.duration
     ) {
 
-      progress.value =
-        String(
-          Math.round(
-            audio.currentTime /
-            audio.duration *
-            1000
-          )
-        );
+      progress.value = String(
+        Math.round(audio.currentTime / audio.duration * 1000)
+      );
     }
   });
 
@@ -589,11 +646,7 @@ footer {
   audio.addEventListener('ended', () => {
 
     if (songs.length > 0) {
-
-      selectSong(
-        (index + 1) % songs.length,
-        true
-      );
+      selectSong((index + 1) % songs.length, true);
     }
   });
 
@@ -607,8 +660,7 @@ footer {
 
       error.style.display = 'block';
 
-      status.textContent =
-        'Có lỗi khi tải nhạc';
+      status.textContent = 'Có lỗi khi tải nhạc';
     }
   });
 
@@ -619,12 +671,9 @@ footer {
 
     if (audio.duration) {
 
-      current.textContent =
-        time(
-          Number(progress.value) /
-          1000 *
-          audio.duration
-        );
+      current.textContent = time(
+        Number(progress.value) / 1000 * audio.duration
+      );
     }
   });
 
@@ -634,9 +683,7 @@ footer {
     if (audio.duration) {
 
       audio.currentTime =
-        Number(progress.value) /
-        1000 *
-        audio.duration;
+        Number(progress.value) / 1000 * audio.duration;
     }
 
     seeking = false;
@@ -650,10 +697,7 @@ footer {
   .then(r => {
 
     if (!r.ok) {
-
-      throw new Error(
-        'Không tìm thấy songs.json'
-      );
+      throw new Error('Không tìm thấy songs.json');
     }
 
     return r.json();
@@ -661,20 +705,12 @@ footer {
 
   .then(data => {
 
-    songs =
-      Array.isArray(data)
-        ? data
-        : (
-            Array.isArray(data.songs)
-              ? data.songs
-              : []
-          );
+    songs = Array.isArray(data)
+      ? data
+      : (Array.isArray(data.songs) ? data.songs : []);
 
     if (!songs.length) {
-
-      throw new Error(
-        'Danh sách nhạc đang trống.'
-      );
+      throw new Error('Danh sách nhạc đang trống.');
     }
 
     renderList();
@@ -687,11 +723,9 @@ footer {
 
   .catch(e => {
 
-    error.textContent =
-      e.message;
+    error.textContent = e.message;
 
-    error.style.display =
-      'block';
+    error.style.display = 'block';
 
     status.textContent =
       'Chưa tải được danh sách nhạc';
@@ -699,6 +733,5 @@ footer {
 
 })();
 </script>
-
 </body>
 </html>
